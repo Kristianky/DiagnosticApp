@@ -1,0 +1,26 @@
+button {
+    padding: 8px, 16px;
+    background-color: black;
+    color: aliceblue;
+}
+
+body {
+    background-color: rgb(5, 60, 104);
+    x: calc()
+}
+
+#SearchButton {
+    width: 200px;
+    height: 100px;
+    font-size: large;
+}
+
+#MainText{
+    color: aliceblue;
+    font:bold;
+}
+
+#SearchInput{
+    width: 200px;
+    font-size: large;
+}
