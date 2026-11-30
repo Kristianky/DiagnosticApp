@@ -1,12 +1,12 @@
-button {
-    padding: 8px, 16px;
-    background-color: rgb(22, 133, 81);
-    color: rgb(202, 202, 202);
-}
-
 body {
     background-color: rgb(5, 60, 104);
     text-align: center;
+}
+
+h1 {
+    color: rgb(202, 202, 202);
+    font: bold;
+    padding-bottom: 0px;
 
 }
 
@@ -16,6 +16,8 @@ body {
     font-size: large;
     text-align: center;
     border-radius: 5px;
+    background-color: rgb(22, 133, 81);
+    color: rgb(202, 202, 202);
 }
 
 #SearchButton:hover {
@@ -27,12 +29,8 @@ body {
     background-color: rgb(13, 78, 48);
 }
 
-#MainText {
-    color: rgb(202, 202, 202);
-    font: bold;
-}
-
-#SearchText,#SearchResult {
+#SearchText,
+#SearchResult {
     color: rgb(202, 202, 202);
     font: bold;
 }
@@ -58,4 +56,34 @@ body {
     outline: none;
     font: bold;
 
+}
+
+#AdminButton {
+    width: 100px;
+    height: 50px;
+    font-size: 18px;
+    text-align: center;
+    border-radius: 5px;
+    float: right;
+    background-color: rgb(53, 53, 53);
+    color: rgb(202, 202, 202);
+
+}
+
+#AdminButton:hover {
+    width: 100px;
+    height: 50px;
+    font-size: 18px;
+    text-align: center;
+    border-radius: 5px;
+    float: right;
+    background-color: rgb(34, 34, 34);
+    color: rgb(202, 202, 202);
+
+}
+
+.MainBorder {
+    border-bottom: 5px solid green;
+    text-align: center;
+    padding: 10px, 10px;
 }
