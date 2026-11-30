@@ -4,6 +4,7 @@ const Search_Button = document.getElementById("SearchButton");
 const Result_Text = document.getElementById("SearchResult");
 const AdminButton = document.getElementById("AdminButton");
 
+
 /** @type {HTMLInputElement} */
 const Search_Input = document.getElementById("SearchInput");
 
@@ -17,6 +18,7 @@ function Search() {
 function OpenAdminPage(){
     window.location.href = "HtmlPages/Admin.html";
 }
+
 //catching of events from searchbtn and enter
 Search_Button.addEventListener("click", Search);
 Search_Input.addEventListener("keydown",function(event){
@@ -26,3 +28,6 @@ Search_Input.addEventListener("keydown",function(event){
 });
 //Catching event from AdminButton
 AdminButton.addEventListener("click",OpenAdminPage);
+
+
+
