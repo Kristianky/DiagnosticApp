@@ -32,7 +32,7 @@ body {
     font: bold;
 }
 
-#SearchText {
+#SearchText,#SearchResult {
     color: rgb(202, 202, 202);
     font: bold;
 }
