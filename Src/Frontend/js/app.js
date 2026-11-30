@@ -4,8 +4,13 @@ const Result_Text = document.getElementById("SearchResult");
 const Search_Input = document.getElementById("SearchInput");
 const Search_Text = "";
 
-Search_Button.addEventListener("click", function () {
-
-    
+function Search() {
     Result_Text.textContent = Search_Input.value;
+}
+
+Search_Button.addEventListener("click", Search);
+Search_Input.addEventListener("keydown",function(event){
+    if(event.key != "Enter")
+        return;
+    Search();
 });
