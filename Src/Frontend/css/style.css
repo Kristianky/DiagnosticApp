@@ -1,26 +1,61 @@
 button {
     padding: 8px, 16px;
-    background-color: black;
-    color: aliceblue;
+    background-color: rgb(22, 133, 81);
+    color: rgb(202, 202, 202);
 }
 
 body {
     background-color: rgb(5, 60, 104);
-    x: calc()
+    text-align: center;
+
 }
 
 #SearchButton {
     width: 200px;
     height: 100px;
     font-size: large;
+    text-align: center;
+    border-radius: 5px;
 }
 
-#MainText{
-    color: aliceblue;
-    font:bold;
+#SearchButton:hover {
+    width: 200px;
+    height: 100px;
+    font-size: large;
+    text-align: center;
+    border-radius: 5px;
+    background-color: rgb(13, 78, 48);
 }
 
-#SearchInput{
+#MainText {
+    color: rgb(202, 202, 202);
+    font: bold;
+}
+
+#SearchText {
+    color: rgb(202, 202, 202);
+    font: bold;
+}
+
+#SearchInput {
     width: 200px;
     font-size: large;
+    background-color: rgb(125, 178, 192);
+    color: rgb(49, 49, 49);
+    border-radius: 5px;
+    border-color: rgb(202, 202, 202);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font: bold;
+}
+
+#SearchInput:focus {
+    width: 200px;
+    font-size: large;
+    background-color: rgb(125, 178, 192);
+    color: rgb(49, 49, 49);
+    border-radius: 5px;
+    border-color: rgb(202, 202, 202);
+    outline: none;
+    font: bold;
+
 }
