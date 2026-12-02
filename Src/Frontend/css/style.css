@@ -7,14 +7,14 @@ h1 {
     color: rgb(202, 202, 202);
     font: bold;
     padding-bottom: 0px;
-
+    font-size: 90px;
 
 }
 
 #SearchButton {
     width: 400px;
     height: 200px;
-    font-size: large;
+    font-size: 100px;
     text-align: center;
     border-radius: 5px;
     background-color: rgb(22, 133, 81);
@@ -22,8 +22,7 @@ h1 {
 }
 
 #SearchButton:hover {
-    font-size: large;
-    text-align: center;
+    font-size: 100px;
     border-radius: 5px;
     background-color: rgb(13, 78, 48);
 }
@@ -32,11 +31,14 @@ h1 {
 #SearchResult {
     color: rgb(202, 202, 202);
     font: bold;
+    align-items: normal;
+    font-size: 50px;
 }
 
 #SearchInput {
-    width: 200px;
-    font-size: large;
+    width: 500px;
+    height: 200px;
+    font-size: 100px;
     background-color: rgb(125, 178, 192);
     color: rgb(49, 49, 49);
     border-radius: 5px;
@@ -46,21 +48,20 @@ h1 {
 }
 
 #SearchInput:focus {
-    width: 200px;
-    font-size: large;
     background-color: rgb(125, 178, 192);
     color: rgb(49, 49, 49);
-    border-radius: 5px;
     border-color: rgb(202, 202, 202);
     outline: none;
     font: bold;
 
+
 }
 
-#AdminButton {
-    width: 100px;
-    height: 50px;
-    font-size: 18px;
+#AdminButton,
+#BackButton {
+    width: 200px;
+    height: 150px;
+    font-size: 50px;
     text-align: center;
     border-radius: 5px;
     float: right;
@@ -69,10 +70,9 @@ h1 {
 
 }
 
-#AdminButton:hover {
-    width: 100px;
-    height: 50px;
-    font-size: 18px;
+#AdminButton:hover,
+#BackButton:hover {
+    font-size: 50px;
     text-align: center;
     border-radius: 5px;
     float: right;
