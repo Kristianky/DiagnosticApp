@@ -8,11 +8,12 @@ h1 {
     font: bold;
     padding-bottom: 0px;
 
+
 }
 
 #SearchButton {
-    width: 200px;
-    height: 100px;
+    width: 400px;
+    height: 200px;
     font-size: large;
     text-align: center;
     border-radius: 5px;
@@ -21,8 +22,6 @@ h1 {
 }
 
 #SearchButton:hover {
-    width: 200px;
-    height: 100px;
     font-size: large;
     text-align: center;
     border-radius: 5px;
