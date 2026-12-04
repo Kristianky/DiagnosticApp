@@ -11,8 +11,15 @@ h1 {
 
 }
 
+p {
+    color: rgb(202, 202, 202);
+    font: bold;
+    padding-bottom: 0px;
+    font-size: 20px;
+}
+
 #SearchButton,
-#AddButton,
+#AddButton_Admin,
 #LoginSubmitBtn {
     width: 400px;
     height: 200px;
@@ -24,7 +31,7 @@ h1 {
 }
 
 #SearchButton:hover,
-#AddButton:hover,
+#AddButton_Admin:hover,
 #LoginSubmitBtn:hover {
     font-size: 80px;
     border-radius: 5px;
@@ -62,7 +69,8 @@ h1 {
 }
 
 #AdminButton,
-#BackButton {
+#BackButton,
+#LoginBackButton {
     width: 200px;
     height: 150px;
     font-size: 50px;
@@ -75,7 +83,8 @@ h1 {
 }
 
 #AdminButton:hover,
-#BackButton:hover {
+#BackButton:hover,
+#LoginBackButton:hover {
     font-size: 50px;
     text-align: center;
     border-radius: 5px;
@@ -92,7 +101,8 @@ h1 {
 }
 
 #UserID,
-#UserPasword {
+#UserPasword,
+#AlarmTypeIN {
     width: 500px;
     height: 100px;
     text-align: center;
@@ -106,10 +116,40 @@ h1 {
 }
 
 #UserID:focus,
-#UserPasword:focus {
+#UserPasword:focus,
+#AlarmTypeIN:focus {
     background-color: rgb(125, 178, 192);
     color: rgb(49, 49, 49);
     border-color: rgb(202, 202, 202);
     outline: none;
     font: bold;
+}
+
+#destricptionIn {
+    width: 700px;
+    height: 500px;
+
+    font-size: 25px;
+    background-color: rgb(125, 178, 192);
+    color: rgb(49, 49, 49);
+    border-radius: 5px;
+    border-color: rgb(202, 202, 202);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font: bold;
+}
+
+#SaveBtn {
+    width: 400px;
+    height: 200px;
+    font-size: 80px;
+    text-align: center;
+    border-radius: 5px;
+    background-color: rgb(22, 133, 81);
+    color: rgb(202, 202, 202);
+}
+
+#SaveBtn {
+    font-size: 80px;
+    border-radius: 5px;
+    background-color: rgb(13, 78, 48);
 }
