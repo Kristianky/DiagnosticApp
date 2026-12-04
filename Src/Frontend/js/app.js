@@ -18,8 +18,8 @@ function Search() {
     showMessage();
 }
 
-function OpenAdminPage(){
-    window.location.href = "HtmlPages/Admin.html";
+function OpenAdminLogin(){
+    window.location.href = "HtmlPages/login.html";
 }
 
 //catching of events from searchbtn and enter
@@ -30,7 +30,7 @@ Search_Input.addEventListener("keydown",function(event){
     Search();
 });
 //Catching event from AdminButton
-AdminButton.addEventListener("click",OpenAdminPage);
+AdminButton.addEventListener("click",OpenAdminLogin);
 
 async function showMessage() {
     const data = await getMessage();

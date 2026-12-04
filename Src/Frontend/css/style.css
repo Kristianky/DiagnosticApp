@@ -11,18 +11,22 @@ h1 {
 
 }
 
-#SearchButton {
+#SearchButton,
+#AddButton,
+#LoginSubmitBtn {
     width: 400px;
     height: 200px;
-    font-size: 100px;
+    font-size: 80px;
     text-align: center;
     border-radius: 5px;
     background-color: rgb(22, 133, 81);
     color: rgb(202, 202, 202);
 }
 
-#SearchButton:hover {
-    font-size: 100px;
+#SearchButton:hover,
+#AddButton:hover,
+#LoginSubmitBtn:hover {
+    font-size: 80px;
     border-radius: 5px;
     background-color: rgb(13, 78, 48);
 }
@@ -85,4 +89,27 @@ h1 {
     border-bottom: 5px solid green;
     text-align: center;
     padding: 10px, 10px;
+}
+
+#UserID,
+#UserPasword {
+    width: 500px;
+    height: 100px;
+    text-align: center;
+    font-size: 30px;
+    background-color: rgb(125, 178, 192);
+    color: rgb(49, 49, 49);
+    border-radius: 5px;
+    border-color: rgb(202, 202, 202);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font: bold;
+}
+
+#UserID:focus,
+#UserPasword:focus {
+    background-color: rgb(125, 178, 192);
+    color: rgb(49, 49, 49);
+    border-color: rgb(202, 202, 202);
+    outline: none;
+    font: bold;
 }
