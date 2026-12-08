@@ -8,22 +8,28 @@
 </head>
 
 <body>
+    <div class="MainBorder">
+        <button id="BackButton">Späť</button>
+        <h1>Pridávanie liniek a staníc</h1>
+    </div>
+    <div class="AddGroup">
+        <p>Pre pridanie linky zadaj názov</p>
+        <br>
 
-    <button id="BackButton">Back</button>
-    <h1>Pridávanie liniek a staníc</h1>
-    <hr>
-    <p>Pre pridanie linky zadaj názov</p>
-    <br>
-    <p id="AddLineResult"></p>
-    <br>
-    <input id="LineAddInput">
-    <br>
+        <input id="LineAddInput">
+        <button id="AddButton">Potvrď</button>
+        <p id="AddLineResult"></p>
+    </div>
+    <div class="AddGroup">
     <p>Ak chceš pridať pozíciu vyber linku.</p>
     <br>
-    <select id="LineSelect"><option value="SAB1">SAB1</option></select>
+    <select id="LineSelect">
+        <option value="SAB1">SAB1</option>
+    </select>
     <br>
     <input id="StationAddInput">
-
+    <button id="AddButton">Potvrď</button>
+    </div>
     <script src="../js/nav.js"></script>
     <script src="../js/addline.js"></script>
 </body>

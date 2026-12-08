@@ -19,20 +19,21 @@ p {
 }
 
 #SearchButton,
-#AddButton_Admin,
+#AddButton,
 #LoginSubmitBtn,
 #AddLineButton {
-    width: 400px;
+    width: 450px;
     height: 200px;
     font-size: 70px;
     text-align: center;
     border-radius: 5px;
     background-color: rgb(22, 133, 81);
     color: rgb(202, 202, 202);
+    margin-bottom: 10px;
 }
 
 #SearchButton:hover,
-#AddButton_Admin:hover,
+#AddButton:hover,
 #LoginSubmitBtn:hover,
 #AddLineButton:hover {
     font-size: 70px;
@@ -58,6 +59,7 @@ p {
     border-color: rgb(202, 202, 202);
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     font: bold;
+    margin-bottom: 10px;
 }
 
 #SearchInput:focus {
@@ -100,6 +102,17 @@ p {
     border-bottom: 5px solid green;
     text-align: center;
     padding: 10px, 10px;
+    margin-bottom: 10px;
+}
+
+.AddGroup{
+    border-left: 3px solid green;
+    border-right: 3px solid green;
+    border-bottom: 3px solid green;
+    border-top: 3px solid green;
+    text-align: center;
+    padding: 10px, 10px;
+    margin-bottom: 10px;
 }
 
 #UserID,
@@ -115,6 +128,8 @@ p {
     border-color: rgb(202, 202, 202);
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     font: bold;
+    box-sizing: border-box;
+    margin-bottom: 10px;
 }
 
 #UserID:focus,
@@ -173,6 +188,7 @@ p {
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     font: bold;
     font-size: 30px;
+    margin-bottom: 10px;
 }
 
 #LineAddInput:focus,
@@ -181,4 +197,13 @@ p {
     height: 100px;
     background-color: rgb(13, 78, 48);
     outline: none;
+}
+
+#LineSelect {
+    font-size: 30px;
+    text-align: center;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font: bold;
+    margin-bottom: 10px;
+
 }

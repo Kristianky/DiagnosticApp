@@ -1,4 +1,4 @@
-const AddButton = document.getElementById("AddButton_Admin");
+const AddButton = document.getElementById("AddButton");
 const Line_And_Sation_Btn = document.getElementById("AddLineButton");
 
 setupBackButton("../index.html");
