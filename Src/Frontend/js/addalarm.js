@@ -7,5 +7,6 @@ function SaveFunc()
     return SaveText;
 }
 
+setupBackButton("./Admin.html");
 
 SaveBtn.addEventListener("click",SaveFunc);

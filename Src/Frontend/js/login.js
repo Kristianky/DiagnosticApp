@@ -1,17 +1,8 @@
-BackButton = document.getElementById("LoginBackButton");
 LoginSubmit = document.getElementById("LoginSubmitForm");
 const LoginID = document.getElementById("UserID");
 const LoginPasword = document.getElementById("UserPasword");
 
-BackButton.addEventListener("click", function () {
-    if (history.length > 1) {
-        history.back();
-    }
-    else {
-        window.location.href = "index.html";
-    }
-
-});
+setupBackButton("./Admin.html");
 
 LoginSubmit.addEventListener("submit", (event) => {
     event.preventDefault();

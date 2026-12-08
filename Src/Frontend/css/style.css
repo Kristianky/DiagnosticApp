@@ -150,16 +150,35 @@ p {
     color: rgb(202, 202, 202);
 }
 
-#SaveBtn {
+#SaveBtn:hover {
     font-size: 80px;
     border-radius: 5px;
     background-color: rgb(13, 78, 48);
 }
 
 #LineSelect,
-#StationSelect
-{
+#StationSelect {
     width: 500px;
     height: 100px;
     background-color: rgb(125, 178, 192);
+}
+
+#LineAddInput,
+#StationAddInput {
+    width: 500px;
+    height: 100px;
+    background-color: rgb(22, 133, 81);
+    border-radius: 5px;
+    border-color: rgb(202, 202, 202);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font: bold;
+    font-size: 30px;
+}
+
+#LineAddInput:focus,
+#StationAddInput:focus {
+    width: 500px;
+    height: 100px;
+    background-color: rgb(13, 78, 48);
+    outline: none;
 }
