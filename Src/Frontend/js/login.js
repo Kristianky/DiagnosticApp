@@ -2,7 +2,7 @@ LoginSubmit = document.getElementById("LoginSubmitForm");
 const LoginID = document.getElementById("UserID");
 const LoginPasword = document.getElementById("UserPasword");
 
-setupBackButton("./Admin.html");
+setupBackButton("../index.html");
 
 LoginSubmit.addEventListener("submit", (event) => {
     event.preventDefault();
