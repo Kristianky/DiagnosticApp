@@ -19,7 +19,7 @@ function Search() {
 }
 
 function OpenAdminLogin(){
-    window.location.href = "HtmlPages/login.html";
+    window.location.href = "HtmlPages/Login.html";
 }
 
 //catching of events from searchbtn and enter

@@ -20,10 +20,11 @@ p {
 
 #SearchButton,
 #AddButton_Admin,
-#LoginSubmitBtn {
+#LoginSubmitBtn,
+#AddLineButton {
     width: 400px;
     height: 200px;
-    font-size: 80px;
+    font-size: 70px;
     text-align: center;
     border-radius: 5px;
     background-color: rgb(22, 133, 81);
@@ -32,8 +33,9 @@ p {
 
 #SearchButton:hover,
 #AddButton_Admin:hover,
-#LoginSubmitBtn:hover {
-    font-size: 80px;
+#LoginSubmitBtn:hover,
+#AddLineButton:hover {
+    font-size: 70px;
     border-radius: 5px;
     background-color: rgb(13, 78, 48);
 }
@@ -73,7 +75,7 @@ p {
 #LoginBackButton {
     width: 200px;
     height: 150px;
-    font-size: 50px;
+    font-size: 45px;
     text-align: center;
     border-radius: 5px;
     float: right;
@@ -85,7 +87,7 @@ p {
 #AdminButton:hover,
 #BackButton:hover,
 #LoginBackButton:hover {
-    font-size: 50px;
+    font-size: 45px;
     text-align: center;
     border-radius: 5px;
     float: right;
@@ -152,4 +154,12 @@ p {
     font-size: 80px;
     border-radius: 5px;
     background-color: rgb(13, 78, 48);
+}
+
+#LineSelect,
+#StationSelect
+{
+    width: 500px;
+    height: 100px;
+    background-color: rgb(125, 178, 192);
 }
