@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = `http://${window.location.hostname}:8000`;
 
 export async function getMessage() {
 
@@ -7,15 +7,36 @@ export async function getMessage() {
     if (!response.ok) {
         throw new Error(`HTTP error: ${response.status}`);
     }
-    return await response.json(); 
+    return await response.json();
 };
 
 export async function Add_Item_To_Database(Data) {
     const response = await fetch(API_URL + "/AddItem",
-        {
-        method: "POST",
-        headers: {"Content-Type": "aplication/json"},
-        body: JSON.stringify({Data: Data})
-    });
-    return response.Data;
+        {       
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code: Data })
+        });
+
+    if (!response.ok) {
+        throw new Error("HTTP error: ${response.status}");
+
+    }
+
+    const result = await response.json();
+
+    return result.message;
 };
+
+export async function Get_Lines() {
+    const response = await fetch(API_URL + "/GetItem");
+
+    if (!response.ok) {
+        throw new Error("HTTP error: ${response.status}");
+
+    }
+
+    const result = await response.json();
+
+    return result.lines;
+}

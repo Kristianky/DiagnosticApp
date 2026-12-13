@@ -13,10 +13,30 @@ class MySqlDatabase(DataBase):
         connection = pymysql.connect(host= self.DB_host ,port= self.DB_port,
                                      user= self.DB_user,password= self.DB_password,
                                      database=self.DB_name)
-        # try:
-        #     with connection.cursor() as cursor:
-        #         sql = "INSERT INTO production_lines (code) VALUES (%s)"
-        #         cursor.execute(sql,("SAB-01"))
-        #     connection.commit()
-        # finally:
-        #     connection.close()
+        return connection
+    def AddLine(self,Data:str,connection):
+        try:
+            with connection.cursor() as cursor:
+                sql = "SELECT id FROM production_lines WHERE code = %s"
+                cursor.execute(sql,(Data))
+                row = cursor.fetchone()
+                exists = row is not None
+                if(exists):
+                    return -1
+                sql = "INSERT INTO production_lines (code) VALUES (%s)"
+                cursor.execute(sql,(Data))
+                connection.commit()
+                return 1
+        finally:
+            connection.close()
+        
+    def GetLines(self,connection):
+        try:
+            with connection.cursor() as cursor:
+                sql = "SELECT code FROM production_lines"
+                cursor.execute(sql)
+                rows = cursor.fetchall()
+                return [row[0] for row in rows]
+        finally:
+            connection.close() 
+        
