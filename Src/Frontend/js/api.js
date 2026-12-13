@@ -7,6 +7,15 @@ export async function getMessage() {
     if (!response.ok) {
         throw new Error(`HTTP error: ${response.status}`);
     }
+    return await response.json(); 
+};
 
-    return await response.json();
-}
+export async function Add_Item_To_Database(Data) {
+    const response = await fetch(API_URL + "/AddItem",
+        {
+        method: "POST",
+        headers: {"Content-Type": "aplication/json"},
+        body: JSON.stringify({Data: Data})
+    });
+    return response.Data;
+};

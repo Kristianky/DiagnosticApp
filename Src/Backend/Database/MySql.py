@@ -13,10 +13,10 @@ class MySqlDatabase(DataBase):
         connection = pymysql.connect(host= self.DB_host ,port= self.DB_port,
                                      user= self.DB_user,password= self.DB_password,
                                      database=self.DB_name)
-        try:
-            with connection.cursor() as cursor:
-                sql = "INSERT INTO production_lines (code) VALUES (%s)"
-                cursor.execute(sql,("SAB-01"))
-            connection.commit()
-        finally:
-            connection.close()
+        # try:
+        #     with connection.cursor() as cursor:
+        #         sql = "INSERT INTO production_lines (code) VALUES (%s)"
+        #         cursor.execute(sql,("SAB-01"))
+        #     connection.commit()
+        # finally:
+        #     connection.close()
