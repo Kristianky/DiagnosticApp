@@ -39,4 +39,19 @@ class MySqlDatabase(DataBase):
                 return [row[0] for row in rows]
         finally:
             connection.close() 
+    def Add_Postions(self,connection,Data):
+        try:
+            with connection.cursor() as cursor:
+                sql = "SELECT id FROM production_lines WHERE code = %s"
+                cursor.execute(sql,(Data))
+                row = cursor.fetchone()
+                exists = row is not None
+                if(exists):
+                    return -1
+                sql = "INSERT INTO production_lines (code) VALUES (%s)"
+                cursor.execute(sql,(Data))
+                connection.commit()
+                return 1
+        finally:
+            connection.close()
         
