@@ -1,6 +1,10 @@
 import pymysql.cursors
 from .DataBase import DataBase
 
+INSERTS = {"line":("INSERT INTO production_lines (code) VALUES (%s)"),
+           "station":("INSERT INTO station (line_id,number,name) VALUES (%s,%s,%s)")} 
+
+
 class MySqlDatabase(DataBase):
     def __init__(self,host : str, port: str, user: str ,password : str,DBName:str):
         self.DB_host = host
@@ -23,10 +27,16 @@ class MySqlDatabase(DataBase):
                 self.connection.commit()
                 return 1
         finally:
-            self.connection.close()
+            if self.connection.open:
+                self.connection.close()
     def Is_Line_Exists(self,Data):
         with self.connection.cursor() as cursor:
-            sql = "SELECT id FROM production_lines WHERE code = %s"
+            if type(Data) == str:
+                sql = "SELECT id FROM production_lines WHERE code = %s"
+            elif type(Data) == int:
+                sql = "SELECT id FROM production_lines WHERE id = %s"
+            else:
+                return False
             cursor.execute(sql,(Data))
             row = cursor.fetchone()
             exists = row is not None
@@ -35,6 +45,17 @@ class MySqlDatabase(DataBase):
             else:
                 return True
     
+    def Get_Lines_ID(self,name):
+        try:
+            with self.connection.cursor() as cursor:
+                sql = "SELECT id FROM production_lines WHERE code = %s"
+                cursor.execute(sql,name)
+                row = cursor.fetchone()
+                return row[0] if row else None
+        finally:
+            if self.connection.open:
+                self.connection.close()
+        
     def GetLines(self):
         try:
             with self.connection.cursor() as cursor:
@@ -43,7 +64,8 @@ class MySqlDatabase(DataBase):
                 rows = cursor.fetchall()
                 return [row[0] for row in rows]
         finally:
-            self.connection.close()
+            if self.connection.open:
+                self.connection.close()
     def Delete_Line(self, Data):
         try:
             with self.connection.cursor() as cursor:
@@ -55,22 +77,24 @@ class MySqlDatabase(DataBase):
             self.connection.commit()
             return 1 if deleted > 0 else -1
         finally:
-            self.connection.close()     
-    def Add_Postions(self,Data):
+            if self.connection.open:
+                self.connection.close()     
+    def Add_Postions(self,line_id,number,Name):
         try:
             with self.connection.cursor() as cursor:
-                sql = "SELECT id FROM production_lines WHERE code = %s"
-                cursor.execute(sql,(Data))
+                sql = "SELECT id FROM stations WHERE line_id = %s AND number = %s"
+                cursor.execute(sql,(line_id,number))
                 row = cursor.fetchone()
                 exists = row is not None
                 if(exists):
                     return -1
-                sql = "INSERT INTO production_lines (code) VALUES (%s)"
-                cursor.execute(sql,(Data))
+                sql = "INSERT INTO stations (line_id,number,name) VALUES (%s,%s,%s)"
+                cursor.execute(sql,(line_id,number,Name))
                 self.connection.commit()
                 return 1
         finally:
-            self.connection.close()
+            if self.connection.open:
+                self.connection.close()
         
-    def Add_Position(self,Data):
-        pass
+
+            

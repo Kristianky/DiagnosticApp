@@ -3,8 +3,8 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from Src.Backend.Database.MySql import MySqlDatabase
-from Src.Backend.Schemas.shemas import Lines
-
+from Src.Backend.Schemas.shemas import Lines,Stations
+ 
 load_dotenv()
 
 Data_Base = MySqlDatabase(
@@ -22,14 +22,13 @@ app.add_middleware(
     allow_origins=["*"],      # development only
     allow_methods=["*"],
     allow_headers=["*"],
-)
-
+)   
 
 @app.get("/hello")
 async def hello():
     return {"message": "Hello"}
 
-@app.post("/AddItem",status_code=201)
+@app.post("/AddLine",status_code=201)
 async def add_item(Line_In:Lines):
     if not("-" in Line_In.code):
         return{"message": "Zlý formát liny(Príklad: SAB-20)"}
@@ -40,7 +39,7 @@ async def add_item(Line_In:Lines):
         return {"message": f"{Line_In.code} Už existuje."}
     return {"message": f"{Line_In.code} Úspešne pridaná."}
 
-@app.post("/DeleteItem",status_code=201)
+@app.post("/DeleteLine",status_code=201)
 async def Delete_Item(Line_In:Lines):
     My_Sql_Connect = Data_Base.connect()
     Return_Code = Data_Base.Delete_Line(Line_In.code)
@@ -49,8 +48,23 @@ async def Delete_Item(Line_In:Lines):
         return {"message": f"{Line_In.code} Neexistuje."}
     return {"message": f"{Line_In.code} Úspešne odstránená."}
 
-@app.get("/GetItem")
-async def Get_Item():
+@app.get("/GetLines")
+async def Get_Lines():
     My_Sql_Connect = Data_Base.connect()
     Lines_List = Data_Base.GetLines()
     return{"lines" : Lines_List}    
+
+@app.post("/AddStation",status_code=201)
+async def Add_Station(StationsIn:Stations):
+    My_Sql_Connect = Data_Base.connect()
+    if not Data_Base.Is_Line_Exists(StationsIn.line_id):
+        return {"message": f"{StationsIn.line_id} Linka neexistuje."}
+    
+    Line_ID = int(Data_Base.Get_Lines_ID(StationsIn.line_id))
+    Data_Base.connect()
+    Return_Code = Data_Base.Add_Postions(Line_ID,StationsIn.number,StationsIn.name)
+    if(Return_Code == -1):
+        status_code= 422
+        return {"message": f"{StationsIn.number} Už existuje."}
+    return {"message": f"{StationsIn.number} Úspešne pridaná."}
+    

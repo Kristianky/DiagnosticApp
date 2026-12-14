@@ -22,7 +22,8 @@ p {
 #AddButton,
 #LoginSubmitBtn,
 #AddLineButton,
-#Delete_Btn {
+#Delete_Btn,
+#Add_Station_Button {
     width: 450px;
     height: 200px;
     font-size: 70px;
@@ -37,7 +38,8 @@ p {
 #AddButton:hover,
 #LoginSubmitBtn:hover,
 #AddLineButton:hover,
-#Delete_Btn:hover {
+#Delete_Btn:hover,
+#Add_Station_Button:hover {
     font-size: 70px;
     border-radius: 5px;
     background-color: rgb(13, 78, 48);
@@ -190,6 +192,7 @@ p {
     font: bold;
     font-size: 30px;
     margin-bottom: 10px;
+    text-align: center;
 }
 
 #LineAddInput,
@@ -203,6 +206,7 @@ p {
     font: bold;
     font-size: 30px;
     margin-bottom: 10px;
+    text-align: center;
 }
 
 #StationAddInput:focus{

@@ -10,12 +10,12 @@ export async function getMessage() {
     return await response.json();
 };
 
-export async function Add_Item_To_Database(Data) {
-    const response = await fetch(API_URL + "/AddItem",
+export async function Post_Data(path,Data) {
+    const response = await fetch(API_URL + path,
         {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ code: Data })
+            body: JSON.stringify(Data )
         });
 
     if (!response.ok) {
@@ -25,11 +25,11 @@ export async function Add_Item_To_Database(Data) {
 
     const result = await response.json();
 
-    return result.message;
+    return result.message;  
 };
 
-export async function Get_Lines() {
-    const response = await fetch(API_URL + "/GetItem");
+export async function Get(path) {
+    const response = await fetch(API_URL + path);
 
     if (!response.ok) {
         throw new Error("HTTP error: ${response.status}");
@@ -41,19 +41,4 @@ export async function Get_Lines() {
     return result.lines;
 }
 
-export async function Delete_Item_From_Database(Data) {
-    const response = await fetch(API_URL + "/DeleteItem",
-        {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ code: Data })
-        });
 
-    if (!response.ok) {
-        throw new Error("HTTP error: ${response.status}");
-    }
-
-    const result = await response.json();
-
-    return result.message;
-}
