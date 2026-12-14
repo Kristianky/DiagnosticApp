@@ -8,15 +8,14 @@ class MySqlDatabase(DataBase):
         self.DB_user = user
         self.DB_password = password
         self.DB_name = DBName
-
+        self.connection : pymysql.Connection | None = None
     def connect(self):
-        connection = pymysql.connect(host= self.DB_host ,port= self.DB_port,
+        self.connection = pymysql.connect(host= self.DB_host ,port= self.DB_port,
                                      user= self.DB_user,password= self.DB_password,
                                      database=self.DB_name)
-        return connection
-    def AddLine(self,Data:str,connection):
+    def AddLine(self,Data:str):
         try:
-            with connection.cursor() as cursor:
+            with self.connection.cursor() as cursor:
                 sql = "SELECT id FROM production_lines WHERE code = %s"
                 cursor.execute(sql,(Data))
                 row = cursor.fetchone()
@@ -25,23 +24,24 @@ class MySqlDatabase(DataBase):
                     return -1
                 sql = "INSERT INTO production_lines (code) VALUES (%s)"
                 cursor.execute(sql,(Data))
-                connection.commit()
+                self.connection.commit()
                 return 1
         finally:
-            connection.close()
+            self.connection.close()
         
-    def GetLines(self,connection):
+    def GetLines(self):
         try:
-            with connection.cursor() as cursor:
+            with self.connection.cursor() as cursor:
                 sql = "SELECT code FROM production_lines"
                 cursor.execute(sql)
                 rows = cursor.fetchall()
                 return [row[0] for row in rows]
         finally:
-            connection.close() 
-    def Add_Postions(self,connection,Data):
+            self.connection.close()
+    def Delete_Line(self,Data): 
+    def Add_Postions(self,Data):
         try:
-            with connection.cursor() as cursor:
+            with self.connection.cursor() as cursor:
                 sql = "SELECT id FROM production_lines WHERE code = %s"
                 cursor.execute(sql,(Data))
                 row = cursor.fetchone()
@@ -50,8 +50,8 @@ class MySqlDatabase(DataBase):
                     return -1
                 sql = "INSERT INTO production_lines (code) VALUES (%s)"
                 cursor.execute(sql,(Data))
-                connection.commit()
+                self.connection.commit()
                 return 1
         finally:
-            connection.close()
+            self.connection.close()
         
