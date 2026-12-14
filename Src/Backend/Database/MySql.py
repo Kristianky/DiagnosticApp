@@ -16,11 +16,7 @@ class MySqlDatabase(DataBase):
     def AddLine(self,Data:str):
         try:
             with self.connection.cursor() as cursor:
-                sql = "SELECT id FROM production_lines WHERE code = %s"
-                cursor.execute(sql,(Data))
-                row = cursor.fetchone()
-                exists = row is not None
-                if(exists):
+                if(self.Is_Line_Exists(Data)):
                     return -1
                 sql = "INSERT INTO production_lines (code) VALUES (%s)"
                 cursor.execute(sql,(Data))
@@ -28,7 +24,17 @@ class MySqlDatabase(DataBase):
                 return 1
         finally:
             self.connection.close()
-        
+    def Is_Line_Exists(self,Data):
+        with self.connection.cursor() as cursor:
+            sql = "SELECT id FROM production_lines WHERE code = %s"
+            cursor.execute(sql,(Data))
+            row = cursor.fetchone()
+            exists = row is not None
+            if(not exists):
+                return False
+            else:
+                return True
+    
     def GetLines(self):
         try:
             with self.connection.cursor() as cursor:
@@ -38,7 +44,18 @@ class MySqlDatabase(DataBase):
                 return [row[0] for row in rows]
         finally:
             self.connection.close()
-    def Delete_Line(self,Data): 
+    def Delete_Line(self, Data):
+        try:
+            with self.connection.cursor() as cursor:
+                cursor.execute(
+                    "DELETE FROM production_lines WHERE code = %s",
+                    (Data,),
+                    )
+                deleted = cursor.rowcount
+            self.connection.commit()
+            return 1 if deleted > 0 else -1
+        finally:
+            self.connection.close()     
     def Add_Postions(self,Data):
         try:
             with self.connection.cursor() as cursor:
@@ -55,3 +72,5 @@ class MySqlDatabase(DataBase):
         finally:
             self.connection.close()
         
+    def Add_Position(self,Data):
+        pass
