@@ -38,7 +38,8 @@ class MySqlDatabase(DataBase):
                 return [row[0] for row in rows]
         finally:
             self.connection.close()
-    def Delete_Line(self,Data): 
+    def Delete_Line(self,Data):
+        pass 
     def Add_Postions(self,Data):
         try:
             with self.connection.cursor() as cursor:
