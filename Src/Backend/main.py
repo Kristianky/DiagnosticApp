@@ -43,5 +43,5 @@ async def add_item(Line_In:Lines):
 @app.get("/GetItem")
 async def Get_Item():
     My_Sql_Connect = Data_Base.connect()
-    Lines_List = Data_Base.GetLines(My_Sql_Connect)
+    Lines_List = Data_Base.GetLines()
     return{"lines" : Lines_List}    
