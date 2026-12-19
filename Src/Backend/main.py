@@ -34,7 +34,7 @@ async def add_item(Line_In:Lines):
     if not("-" in Line_In.code):
         return{"message": "Zlý formát liny(Príklad: SAB-20)"}
     My_Sql_Connect = Data_Base.connect()
-    Return_Code = Data_Base.AddLine(Line_In.code,My_Sql_Connect)
+    Return_Code = Data_Base.AddLine(Line_In.code)
     if(Return_Code == -1):
         status_code= 422
         return {"message": f"{Line_In.code} Už existuje."}
@@ -42,6 +42,6 @@ async def add_item(Line_In:Lines):
 
 @app.get("/GetItem")
 async def Get_Item():
-    My_Sql_Connect = Data_Base.connect()
+    Data_Base.connect()
     Lines_List = Data_Base.GetLines()
     return{"lines" : Lines_List}    
