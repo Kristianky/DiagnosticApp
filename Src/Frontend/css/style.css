@@ -21,7 +21,9 @@ p {
 #SearchButton,
 #AddButton,
 #LoginSubmitBtn,
-#AddLineButton {
+#AddLineButton,
+#Delete_Btn,
+#Add_Station_Button {
     width: 450px;
     height: 200px;
     font-size: 70px;
@@ -35,7 +37,9 @@ p {
 #SearchButton:hover,
 #AddButton:hover,
 #LoginSubmitBtn:hover,
-#AddLineButton:hover {
+#AddLineButton:hover,
+#Delete_Btn:hover,
+#Add_Station_Button:hover {
     font-size: 70px;
     border-radius: 5px;
     background-color: rgb(13, 78, 48);
@@ -178,8 +182,21 @@ p {
     background-color: rgb(125, 178, 192);
 }
 
+#StationAddInput{
+    width: 100px;
+    height: 100px;
+    background-color: rgb(22, 133, 81);
+    border-radius: 5px;
+    border-color: rgb(202, 202, 202);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font: bold;
+    font-size: 30px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
 #LineAddInput,
-#StationAddInput {
+#Station_Name_Input {
     width: 500px;
     height: 100px;
     background-color: rgb(22, 133, 81);
@@ -189,10 +206,19 @@ p {
     font: bold;
     font-size: 30px;
     margin-bottom: 10px;
+    text-align: center;
 }
 
+#StationAddInput:focus{
+    width: 100px;
+    height: 100px;
+    background-color: rgb(13, 78, 48);
+    outline: none;
+}
+
+
 #LineAddInput:focus,
-#StationAddInput:focus {
+#Station_Name_Input:focus {
     width: 500px;
     height: 100px;
     background-color: rgb(13, 78, 48);
@@ -206,4 +232,9 @@ p {
     font: bold;
     margin-bottom: 10px;
 
+}
+
+label{
+    font-size: larger;
+    color: rgb(202, 202, 202);
 }

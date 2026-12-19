@@ -10,3 +10,4 @@ CREATE TABLE IF NOT EXISTS stations (
     UNIQUE KEY uq_line_station (line_id, number),
     FOREIGN KEY (line_id) REFERENCES production_lines(id) ON DELETE CASCADE
 );
+    
