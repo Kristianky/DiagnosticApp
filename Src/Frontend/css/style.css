@@ -141,7 +141,13 @@ h2 {
     width: 100%;
 }
 
-#Delete_Btn {
+#DeleteStationButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+#Delete_Btn,
+#DeleteStationButton {
     background: #fff0f2;
     color: #ac2438;
     margin-bottom: 18px;
