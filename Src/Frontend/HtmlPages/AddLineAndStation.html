@@ -1,50 +1,47 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="sk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lines and stations · Diagnostic CPP2</title>
-  <link rel="stylesheet" href="../css/style.css?v=blue1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pridávanie liniek a staníc</title>
+    <link rel="stylesheet" href="../css/style.css?v=4">
 </head>
+
 <body>
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="../index.html"><span class="logo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></span>Diagnostic <b>CPP2</b></a>
-      <div class="actions">
-        <button id="language" type="button" class="plain" aria-label="English / Slovenčina"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg><span>EN</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <header>
+        <h1 id="MainText">Pridávanie liniek a staníc</h1>
+        <button id="BackButton">Späť</button>
+    </header>
 
-      </div>
-    </div>
-  </header>
-  <main class="wrap sub">
-    <a class="back" id="BackButton" href="Admin.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-sk="Späť">Back</span></a>
+    <main class="columns">
+        <section class="card">
+            <label for="LineAddInput">Názov novej linky</label>
+            <input id="LineAddInput" placeholder="SAB-20">
+            <button id="AddButton">Potvrď</button>
+            <p id="AddLineResult"></p>
+        </section>
 
-    <h1><span data-sk="Linky a stanice">Lines and stations</span></h1>
-    <div class="columns">
-      <section class="panel stack">
-        <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21V10l7-4v6l7-4v4l2-9h3l1 18ZM6 16v1m5-1v1m5-1v1"/></svg><span data-sk="Nová linka">New line</span></h2>
-        <label><span data-sk="Kód linky">Line code</span><input id="LineAddInput" placeholder="SAB-20"></label>
-        <button id="AddButton"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg><span data-sk="Pridať linku">Add line</span></button>
-        <p id="AddLineResult" role="status"></p>
-      </section>
-      <section class="panel stack">
-        <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg><span data-sk="Nová stanica">New station</span></h2>
-        <label><span data-sk="Výrobná linka">Production line</span><select id="LineSelect" ></select></label>
-        <label><span data-sk="Číslo stanice">Station number</span><input id="StationAddInput" type="number" placeholder="10"></label>
-        <label><span data-sk="Názov stanice">Station name</span><input id="Station_Name_Input" ></label>
-        <button id="Add_Station_Button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg><span data-sk="Pridať stanicu">Add station</span></button>
-        <p id="Result_Station_Adding" role="status"></p>
-        <details class="danger">
-          <summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7"/></svg><span data-sk="Odstrániť vybranú linku">Delete selected line</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <p><span data-sk="Odstránením linky odstránite aj jej stanice.">Deleting this line also removes its stations.</span></p>
-          <button id="Delete_Btn"><span data-sk="Odstrániť linku">Delete line</span></button>
-          <p id="Delete_Result_Par" role="status"></p>
-        </details>
-      </section>
-    </div>
-  </main>
-  <footer class="wrap"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21V10l7-4v6l7-4v4l2-9h3l1 18ZM6 16v1m5-1v1m5-1v1"/></svg> CPP2 <i> / </i> <span data-sk="Diagnostika údržby">Maintenance diagnostics</span></footer>
-  <script type="module" src="../js/app.js?v=blue1"></script>
-  <script type="module" src="../js/addline.js?v=blue1"></script>
+        <section class="card">
+            <label for="LineSelect">Výrobná linka</label>
+            <select id="LineSelect"></select>
+            <button id="Delete_Btn">Vymaž linku</button>
+            <p id="Delete_Result_Par"></p>
+
+            <label for="StationAddInput">Číslo stanice</label>
+            <input id="StationAddInput" type="number">
+
+            <label for="Station_Name_Input">Meno stanice</label>
+            <input id="Station_Name_Input">
+
+            <button id="Add_Station_Button">Potvrď</button>
+            <p id="Result_Station_Adding"></p>
+        </section>
+    </main>
+
+    <script src="../js/nav.js?v=4"></script>
+    <script>
+        setupBackButton("./Admin.html");
+    </script>
+    <script type="module" src="../js/addline.js?v=4"></script>
 </body>
 </html>
