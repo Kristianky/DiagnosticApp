@@ -2,6 +2,7 @@ import { Post_Data } from "./api.js";
 import { Get } from "./api.js";
 
 const Line_Selector = document.getElementById("LineSelect");
+const Station_Selector = document.getElementById("StationSelect");
 const Add_Button = document.getElementById("AddButton");
 const Result_par = document.getElementById("AddLineResult");
 const Add_Line_Input = document.getElementById("LineAddInput");
@@ -38,17 +39,69 @@ async function Delete_Line() {
 
 async function Get_Lines_For_Selector() {
     try {
-        const lines = await Get("/GetLines");
+        const result = await Get("/GetLines");
         Line_Selector.innerHTML = "";
 
-        for (const line of lines) {
+        for (const line of result.lines) {
             const option = document.createElement("option");
             option.value = line;
             option.textContent = line;
             Line_Selector.appendChild(option);
         }
+
+        // Filling a select from JavaScript does not trigger a change event.
+        await Get_Stations_For_Selector();
     }
     catch (error) {
+        console.error(error);
+    }
+}
+
+// A newer request must win if the user switches lines quickly.
+let stationRequest = 0;
+
+async function Get_Stations_For_Selector() {
+    const request = ++stationRequest;
+    const lineCode = Line_Selector.value;
+
+    Station_Selector.disabled = true;
+    Station_Selector.replaceChildren();
+
+    if (!lineCode) {
+        Station_Selector.add(new Option("Vyberte linku", ""));
+        return;
+    }
+
+    Station_Selector.add(new Option("Načítavam stanice…", ""));
+
+    try {
+        const path = "/GetStations?line_code=" + encodeURIComponent(lineCode);
+        const result = await Get(path);
+        if (request !== stationRequest) return;
+
+        if (result.stations.length === 0) {
+            Station_Selector.replaceChildren(new Option("Na linke nie sú stanice", ""));
+            return;
+        }
+
+        const placeholder = new Option("Vyberte stanicu", "");
+        placeholder.hidden = true;
+        Station_Selector.replaceChildren(placeholder);
+
+        // Sort numerically and show only the station number.
+        result.stations.sort((a, b) => a.number - b.number);
+        for (const station of result.stations) {
+            const option = document.createElement("option");
+            option.value = station.id;
+            option.textContent = station.number;
+            Station_Selector.appendChild(option);
+        }
+
+        Station_Selector.disabled = false;
+    }
+    catch (error) {
+        if (request !== stationRequest) return;
+        Station_Selector.replaceChildren(new Option("Stanice sa nepodarilo načítať", ""));
         console.error(error);
     }
 }
@@ -65,12 +118,14 @@ async function Add_Station() {
                                                        name: Data.name
          });
         Add_Station_Result.textContent = response;
+        await Get_Stations_For_Selector();
     }
     catch (error) {
         Add_Station_Result.textContent = "Cannot reach the server.";
     }
 }
 
+Line_Selector.addEventListener("change", Get_Stations_For_Selector);
 Delete_Btn.addEventListener("click", Delete_Line);
 Add_Button.addEventListener("click", Add_Line);
 Add_Staton_Button.addEventListener("click", Add_Station);

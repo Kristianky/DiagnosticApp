@@ -1,28 +1,35 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="sk">
 <head>
     <meta charset="UTF-8">
-    <title>Add lines</title>
-    <link rel="stylesheet" href="../css/style.css?v=2">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pridávanie alarmu</title>
+    <link rel="stylesheet" href="../css/style.css?v=4">
 </head>
 
 <body>
-    <button id="BackButton">Späť</button>
-    <h1>Pridávanie Alarmu</h1>
-    <p>Zvoľ požadovanú linku.</p>
-    <select id="LineSelect"></select>
-    <p>Zvoľ požadovanú stanicu</p>
-    <select id="StationSelect"></select>
-    <p>Zvoľ požadovaný alarmový kód</p>
-    <input id="AlarmTypeIN" , type="text" , placeholder="SA-M29000"></input>
-    <p>Popíš alarm</p>
-    <textarea id="destricptionIn"></textarea>
-    <br>
-    <button id="SaveBtn">Save</button>
-    <script src="../js/nav.js"></script>
-    <script src="../js/addalarm.js?v=2"></script>
-</body>
+    <header>
+        <h1 id="MainText">Pridávanie alarmu</h1>
+        <button id="BackButton">Späť</button>
+    </header>
 
+    <main class="card">
+        <label for="LineSelect">Výrobná linka</label>
+        <select id="LineSelect"></select>
+
+        <label for="StationSelect">Stanica</label>
+        <select id="StationSelect"></select>
+
+        <label for="AlarmTypeIN">Kód alarmu</label>
+        <input id="AlarmTypeIN" type="text" placeholder="SA-M29000">
+
+        <label for="destricptionIn">Popis alarmu</label>
+        <textarea id="destricptionIn" rows="4"></textarea>
+
+        <button id="SaveBtn">Save</button>
+    </main>
+
+    <script src="../js/nav.js?v=4"></script>
+    <script src="../js/addalarm.js?v=4"></script>
+</body>
 </html>

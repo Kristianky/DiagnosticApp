@@ -1,27 +1,31 @@
 <!DOCTYPE html>
-
+<html lang="sk">
 <head>
     <meta charset="UTF-8">
-    <title>Add lines</title>
-    <link rel="stylesheet" href="../css/style.css?v=2">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin prihlásenie</title>
+    <link rel="stylesheet" href="../css/style.css?v=4">
 </head>
 
 <body>
-    <link rel="stylesheet" href="../css/style.css">
-    <div class="AdminLogin">
-        <form id="LoginSubmitForm">
-            <div class="MainBorder">
-            <button id="BackButton" type="button">Späť</button>
-            <h1>Admin Prihlásenie</h1>
-            </div>
-            <input id="UserID" type="text" placeholder="username"></input>
-            <br>
-            <input id="UserPasword" type="text" placeholder="pasword"></input>
-            <br>
+    <header>
+        <h1 id="MainText">Admin prihlásenie</h1>
+        <button id="BackButton">Späť</button>
+    </header>
+
+    <main>
+        <form id="LoginSubmitForm" class="card">
+            <label for="UserID">Používateľské meno</label>
+            <input id="UserID" type="text" autocomplete="username">
+
+            <label for="UserPasword">Heslo</label>
+            <input id="UserPasword" type="password" autocomplete="current-password">
+
             <button id="LoginSubmitBtn" type="submit">Potvrď</button>
         </form>
-    </div>
+    </main>
 
-    <script src="../js/nav.js"></script>
-    <script src="../js/login.js?v=2"></script>
+    <script src="../js/nav.js?v=4"></script>
+    <script src="../js/login.js?v=4"></script>
 </body>
+</html>

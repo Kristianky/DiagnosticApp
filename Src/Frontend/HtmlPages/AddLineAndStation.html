@@ -1,44 +1,54 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="sk">
 <head>
     <meta charset="UTF-8">
-    <title>Add lines</title>
-    <link rel="stylesheet" href="../css/style.css?v=2">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pridávanie liniek a staníc</title>
+    <link rel="stylesheet" href="../css/style.css?v=4">
 </head>
 
 <body>
-    <div class="MainBorder">
+    <header>
+        <h1 id="MainText">Pridávanie liniek a staníc</h1>
         <button id="BackButton">Späť</button>
-        <h1>Pridávanie liniek a staníc</h1>
-    </div>
-    <div class="AddGroup">
-        <p>Pre pridanie linky zadaj názov</p>
-        <br>
+    </header>
 
-        <input id="LineAddInput">
-        <br>
-        <button id="AddButton">Potvrď</button>
-        <p id="AddLineResult"></p>
-    </div>
-    <div class="AddGroup">
-    <p>Ak chceš pridať pozíciu vyber linku.</p>
-    <br>
-    <select id="LineSelect">
-    </select>
-    <br>
-    <button id="Delete_Btn">Vymaž linku</button>
-    <br>
-    <p id="Delete_Result_Par"></p>
-    <br>
-    <label for="StationAddInput">ID:</label>
-    <input id="StationAddInput" type="number" ><label for="Station_Name_Input">Meno:</label><input id="Station_Name_Input">
-    <br>
-    <button id="Add_Station_Button">Potvrď</button>
-    <p id="Result_Station_Adding"></p>
-    </div>
-    <script src="../js/nav.js"></script>
-    <script type="module" src="../js/addline.js"></script>
+    <main class="columns">
+        <section class="card">
+            <label for="LineAddInput">Názov novej linky</label>
+            <input id="LineAddInput" placeholder="SAB-20">
+            <button id="AddButton">Potvrď</button>
+            <p id="AddLineResult"></p>
+        </section>
+
+        <section class="card">
+            <label for="LineSelect">Výrobná linka</label>
+            <select id="LineSelect"></select>
+            <button id="Delete_Btn">Vymaž linku</button>
+            <p id="Delete_Result_Par"></p>
+
+            <label for="StationSelect">Stanica</label>
+            <select id="StationSelect">
+                <option value="">Vyberte stanicu</option>
+            </select>
+            <button id="DeleteStationButton" disabled>Vymaž stanicu</button>
+            <p id="DeleteStationResult"></p>
+
+            <label for="StationAddInput">Číslo stanice</label>
+            <input id="StationAddInput" type="number">
+
+            <label for="Station_Name_Input">Meno stanice</label>
+            <input id="Station_Name_Input">
+
+            <button id="Add_Station_Button">Potvrď</button>
+            <p id="Result_Station_Adding"></p>
+        </section>
+    </main>
+
+    <script src="../js/nav.js?v=4"></script>
+    <script>
+        setupBackButton("./Admin.html");
+    </script>
+    <script type="module" src="../js/addline.js?v=4"></script>
 </body>
-
 </html>

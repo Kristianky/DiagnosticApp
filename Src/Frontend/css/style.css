@@ -1,240 +1,197 @@
+/* 1. Shared page and header */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: rgb(5, 60, 104);
-    text-align: center;
+    margin: 0;
+    background: #f3f7fc;
+    color: #102745;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 17px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: white;
+    padding: 18px 6%;
+    border-bottom: 1px solid #dce5f1;
 }
 
 h1 {
-    color: rgb(202, 202, 202);
-    font: bold;
-    padding-bottom: 0px;
-    font-size: 90px;
+    margin: 0;
+    border-left: 6px solid #165be5;
+    padding-left: 14px;
+    font-size: 26px;
+}
 
+main {
+    width: 88%;
+    max-width: 1150px;
+    margin: 48px auto;
+}
+
+/* 2. Controls shared by all five pages */
+button {
+    background: #165be5;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 26px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1049b8;
+}
+
+header button {
+    background: white;
+    color: #144da9;
+    border: 1px solid #c5d6ef;
+}
+
+header button:hover {
+    background: #eaf2ff;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    padding: 14px;
+    border: 1px solid #bfcee4;
+    border-radius: 10px;
+    font: inherit;
 }
 
 p {
-    color: rgb(202, 202, 202);
-    font: bold;
-    padding-bottom: 0px;
-    font-size: 20px;
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
-#SearchButton,
-#AddButton,
-#LoginSubmitBtn,
-#AddLineButton,
-#Delete_Btn,
-#Add_Station_Button {
-    width: 450px;
-    height: 200px;
-    font-size: 70px;
-    text-align: center;
-    border-radius: 5px;
-    background-color: rgb(22, 133, 81);
-    color: rgb(202, 202, 202);
-    margin-bottom: 10px;
+p:empty {
+    display: none;
 }
 
-#SearchButton:hover,
-#AddButton:hover,
-#LoginSubmitBtn:hover,
-#AddLineButton:hover,
-#Delete_Btn:hover,
-#Add_Station_Button:hover {
-    font-size: 70px;
-    border-radius: 5px;
-    background-color: rgb(13, 78, 48);
+/* 3. Home page. The robot is a background image. */
+.search-panel {
+    color: white;
+    border-radius: 24px;
+    padding: 100px 5%;
+    background:
+        url("robot.svg") right center / 46% auto no-repeat,
+        linear-gradient(115deg, #081f4d, #1051af);
+    box-shadow: 0 10px 24px #123c7526;
 }
 
-#SearchText,
-#SearchResult {
-    color: rgb(202, 202, 202);
-    font: bold;
-    align-items: normal;
-    font-size: 50px;
+h2 {
+    margin: 0 0 28px;
+    font-size: 48px;
+    letter-spacing: -1px;
+}
+
+.search-row {
+    display: flex;
+    background: white;
+    width: 57%;
+    padding: 7px;
+    border-radius: 16px;
 }
 
 #SearchInput {
-    width: 500px;
-    height: 200px;
-    font-size: 100px;
-    background-color: rgb(125, 178, 192);
-    color: rgb(49, 49, 49);
-    border-radius: 5px;
-    border-color: rgb(202, 202, 202);
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font: bold;
-    margin-bottom: 10px;
+    border: none;
+    font-size: 22px;
 }
 
-#SearchInput:focus {
-    background-color: rgb(125, 178, 192);
-    color: rgb(49, 49, 49);
-    border-color: rgb(202, 202, 202);
-    outline: none;
-    font: bold;
-
-
+.search-panel p {
+    margin-top: 16px;
+    max-width: 55%;
+    font-size: 20px;
 }
 
-#AdminButton,
-#BackButton,
-#LoginBackButton {
-    width: 200px;
-    height: 150px;
-    font-size: 45px;
-    text-align: center;
-    border-radius: 5px;
-    float: right;
-    background-color: rgb(53, 53, 53);
-    color: rgb(202, 202, 202);
-
+/* 4. Login and administration */
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 500px;
+    margin-inline: auto;
+    background: white;
+    padding: 32px;
+    border: 1px solid #dce5f1;
+    border-radius: 18px;
+    box-shadow: 0 4px 14px #183d7010;
 }
 
-#AdminButton:hover,
-#BackButton:hover,
-#LoginBackButton:hover {
-    font-size: 45px;
-    text-align: center;
-    border-radius: 5px;
-    float: right;
-    background-color: rgb(34, 34, 34);
-    color: rgb(202, 202, 202);
-
+.columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 24px;
+    max-width: 1024px;
 }
 
-.MainBorder {
-    border-bottom: 5px solid green;
-    text-align: center;
-    padding: 10px, 10px;
-    margin-bottom: 10px;
+.columns .card {
+    width: 100%;
 }
 
-.AddGroup{
-    border-left: 3px solid green;
-    border-right: 3px solid green;
-    border-bottom: 3px solid green;
-    border-top: 3px solid green;
-    text-align: center;
-    padding: 10px, 10px;
-    margin-bottom: 10px;
+#DeleteStationButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
 }
 
-#UserID,
-#UserPasword,
-#AlarmTypeIN {
-    width: 500px;
-    height: 100px;
-    text-align: center;
-    font-size: 30px;
-    background-color: rgb(125, 178, 192);
-    color: rgb(49, 49, 49);
-    border-radius: 5px;
-    border-color: rgb(202, 202, 202);
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font: bold;
-    box-sizing: border-box;
-    margin-bottom: 10px;
+#Delete_Btn,
+#DeleteStationButton {
+    background: #fff0f2;
+    color: #ac2438;
+    margin-bottom: 18px;
 }
 
-#UserID:focus,
-#UserPasword:focus,
-#AlarmTypeIN:focus {
-    background-color: rgb(125, 178, 192);
-    color: rgb(49, 49, 49);
-    border-color: rgb(202, 202, 202);
-    outline: none;
-    font: bold;
-}
+/* 5. On small screens, stack the cards and move the robot above the input. */
+@media (max-width: 850px) {
+    h1 {
+        font-size: 20px;
+    }
 
-#destricptionIn {
-    width: 700px;
-    height: 500px;
+    button {
+        padding: 14px 16px;
+    }
 
-    font-size: 25px;
-    background-color: rgb(125, 178, 192);
-    color: rgb(49, 49, 49);
-    border-radius: 5px;
-    border-color: rgb(202, 202, 202);
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font: bold;
-}
+    main {
+        margin: 24px auto;
+    }
 
-#SaveBtn {
-    width: 400px;
-    height: 200px;
-    font-size: 80px;
-    text-align: center;
-    border-radius: 5px;
-    background-color: rgb(22, 133, 81);
-    color: rgb(202, 202, 202);
-}
+    .search-panel {
+        padding: 190px 5% 32px;
+        background-size: auto 185px, cover;
+        background-position: center top, center;
+    }
 
-#SaveBtn:hover {
-    font-size: 80px;
-    border-radius: 5px;
-    background-color: rgb(13, 78, 48);
-}
+    h2 {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
 
-#LineSelect,
-#StationSelect {
-    width: 500px;
-    height: 100px;
-    background-color: rgb(125, 178, 192);
-}
+    .search-row {
+        width: 100%;
+    }
 
-#StationAddInput{
-    width: 100px;
-    height: 100px;
-    background-color: rgb(22, 133, 81);
-    border-radius: 5px;
-    border-color: rgb(202, 202, 202);
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font: bold;
-    font-size: 30px;
-    margin-bottom: 10px;
-    text-align: center;
-}
+    #SearchInput {
+        font-size: 16px;
+        padding: 8px;
+    }
 
-#LineAddInput,
-#Station_Name_Input {
-    width: 500px;
-    height: 100px;
-    background-color: rgb(22, 133, 81);
-    border-radius: 5px;
-    border-color: rgb(202, 202, 202);
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font: bold;
-    font-size: 30px;
-    margin-bottom: 10px;
-    text-align: center;
-}
+    .columns {
+        grid-template-columns: 1fr;
+    }
 
-#StationAddInput:focus{
-    width: 100px;
-    height: 100px;
-    background-color: rgb(13, 78, 48);
-    outline: none;
-}
-
-
-#LineAddInput:focus,
-#Station_Name_Input:focus {
-    width: 500px;
-    height: 100px;
-    background-color: rgb(13, 78, 48);
-    outline: none;
-}
-
-#LineSelect {
-    font-size: 30px;
-    text-align: center;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font: bold;
-    margin-bottom: 10px;
-
-}
-
-label{
-    font-size: larger;
-    color: rgb(202, 202, 202);
+    .card {
+        padding: 22px;
+    }
 }
