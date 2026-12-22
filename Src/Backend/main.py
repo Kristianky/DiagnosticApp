@@ -73,8 +73,4 @@ async def Add_Station(StationsIn:Stations):
 def Get_Stations(request: GetStationsRequest = Query()):
     stations = Data_Base.GetStations(request.line_code)
 
-    # Temporary until GetStations returns rows from MariaDB.
-    if stations is None:
-        stations = []
-
     return {"stations": stations}
