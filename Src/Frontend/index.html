@@ -1,27 +1,148 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <title>DiagnosticApp</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alarm lookup · Diagnostic CPP2</title>
+  <link rel="stylesheet" href="css/style.css?v=blue1">
 </head>
-
-
 <body>
-    <div class="MainBorder">
-        <button id="AdminButton">Admin</button>
-        <h1 id="MainText">
-            Diagnostic CPP2
-        </h1>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><span class="logo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></span>Diagnostic <b>CPP2</b></a>
+      <div class="actions">
+        <button id="language" type="button" class="plain" aria-label="English / Slovenčina"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg><span>EN</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <a id="AdminButton" class="button secondary" href="HtmlPages/Login.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Admin</a>
+      </div>
     </div>
-    <h2 id="SearchText">Write code from HMI</h2>
-    <input id="SearchInput"></input>
-    <br>
-    <button id="SearchButton">Search</button>
-    <p id="SearchResult"></p>
-    <script type="module" src="js/app.js?v=2"></script>
-    <p id="Test">waitng</p>
+  </header>
+  <main class="wrap ">
 
+
+    <section class="hero">
+      <div class="machine" aria-hidden="true">
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390" fill="none">
+<defs>
+ <linearGradient id="flat" x2="0.3" y2="1"><stop stop-color="#278be2"/><stop offset="1" stop-color="#1148a6"/></linearGradient>
+ <linearGradient id="metal" x2="1" y2=".23"><stop stop-color="#0f3887"/><stop offset=".45" stop-color="#227adc"/><stop offset="1" stop-color="#1054ba"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#5abaff"/><stop offset="1" stop-color="#9ce5ff"/></linearGradient>
+ <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse"><path d="M0 0 72 36M0 36 72 0" stroke="#50b3ff" opacity=".34" stroke-width=".85"/></pattern>
+ <g id="joint">
+  <circle r="35" fill="#144798"/><circle r="30" fill="url(#metal)"/><circle r="24" fill="#0c3f91"/>
+  <circle r="19" fill="url(#flat)"/><circle r="13"/><circle r="6" fill="#59c6ff"/>
+  <path d="M0 -28v3m28 25h-3M0 28v-3m-28-25h3" stroke-width="2.5"/>
+ </g>
+ <path id="cross" d="M-5 0H5M0-5V5"/>
+ <g id="dot"><circle r="7" stroke-width=".8"/><circle r="2.8" fill="#9dedff"/></g>
+</defs>
+<path d="M-50 309 285 157 625 304V405H-40Z" fill="url(#grid)" opacity=".7"/>
+<g stroke="#70c7ff" stroke-width="1" opacity=".52">
+ <path d="M71 282V91M105 54H475M486 87V307M119 330H464" stroke-dasharray="3 7"/>
+ <path d="M134 148A170 170 0 0 1 477 176M151 149A151 151 0 0 1 452 193" stroke-dasharray="7 7"/>
+ <path d="M86 236H218M149 52V306M199 87H527M382 28V339" stroke-dasharray="3 6"/>
+ <ellipse cx="327" cy="312" rx="162" ry="58" stroke-dasharray="4 5"/>
+ <ellipse cx="327" cy="312" rx="140" ry="49"/>
+ <use href="#cross" x="71" y="54"/><use href="#cross" x="486" y="54"/><use href="#cross" x="71" y="330"/><use href="#cross" x="486" y="330"/>
+</g>
+<g stroke="url(#edge)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+ <!-- Pedestal -->
+ <path d="M219 309 310 269 434 310V320L345 362 219 321Z" fill="#0d377e"/>
+ <path d="M219 309 309 268 434 310 345 351Z" fill="url(#metal)"/>
+ <path d="M345 351V362M219 315 345 356 434 315"/>
+ <g fill="#071f5e"><ellipse cx="237" cy="309" rx="6" ry="2.7"/><ellipse cx="345" cy="344" rx="6" ry="2.7"/><ellipse cx="414" cy="310" rx="6" ry="2.7"/></g>
+ <path d="M253 296V311C253 342 397 342 397 311V296Z" fill="#0d3d8b"/>
+ <path d="M253 304C253 335 397 335 397 304"/>
+ <ellipse cx="325" cy="296" rx="72" ry="23" fill="url(#flat)"/>
+ <path d="M261 295 274 265H377L389 295C389 323 261 323 261 295Z" fill="url(#metal)"/>
+ <ellipse cx="325" cy="265" rx="51" ry="18" fill="#143a80"/>
+ <path d="M274 263V251H377V263C377 285 274 285 274 263Z" fill="#1561c1"/>
+ <ellipse cx="325" cy="251" rx="51" ry="17" fill="#1b7fd5"/>
+ <path d="M271 297 277 282M278 300 283 285M285 302 290 287M292 304 297 289"/>
+ <!-- Counterweight and rear drive -->
+ <path d="M260 189 304 178 351 192 357 249 308 262 261 243Z" fill="url(#flat)"/>
+ <path d="M260 189 306 202 308 262 261 243Z" fill="#134da2"/>
+ <path d="M306 202 351 192M268 201 298 209M268 207 298 215M268 213 298 221M268 219 298 227M268 225 298 233"/>
+ <path d="M352 224 422 104 437 111 368 235Z" fill="#0a357a"/>
+ <path d="M351 211 385 154 408 163 374 224Z" fill="url(#flat)"/>
+ <!-- Main arm -->
+ <path d="M277 204 353 75Q372 39 414 57L435 71 332 252 300 244Z" fill="#163d8b"/>
+ <path d="M290 213 363 84Q384 50 411 61L426 68 315 236Z" fill="#2784de"/>
+ <path d="M298 209 374 81C398 46 461 75 440 118L364 247C342 281 276 254 298 209Z" fill="url(#metal)"/>
+ <path d="M328 190 365 123 403 141 365 205Z" fill="#124b9e"/>
+ <path d="M336 187 367 133 392 145 362 195ZM350 179 368 148M358 182 376 151"/>
+ <use href="#joint" x="330" y="228"/>
+ <!-- Upper arm housing -->
+ <path d="M163 95 351 47Q399 34 424 64L437 84 391 126 186 148 147 130Z" fill="#123d92"/>
+ <path d="M162 95 363 45Q393 38 411 55L210 103 179 112Z" fill="url(#flat)"/>
+ <path d="M183 106 388 57C438 47 455 113 411 128L188 156Z" fill="url(#metal)"/>
+ <path d="M226 104 365 74 357 116 228 136Z" fill="#12499b"/>
+ <path d="M234 110 356 83 351 109 234 128Z"/>
+ <path d="M319 99 344 94M318 105 343 100M319 111 342 106"/>
+ <use href="#joint" x="404" y="93"/>
+ <!-- Service cable -->
+ <path d="M270 89C257 29 346 8 399 40Q455 68 442 130Q435 160 398 194" stroke="#092e74" stroke-width="10"/>
+ <path d="M270 89C257 29 346 8 399 40Q455 68 442 130Q435 160 398 194" stroke="#6ccaff" stroke-width="2"/>
+ <path d="M276 87C263 35 346 15 394 44M438 128Q431 158 394 189"/>
+ <!-- Wrist and gripper -->
+ <path d="M132 118 159 99 181 94 204 109 176 163 136 153Z" fill="url(#flat)"/>
+ <path d="M124 145 157 114C188 80 239 122 210 153L161 187 122 170Z" fill="url(#metal)"/>
+ <use href="#joint" transform="translate(187 133) scale(.74)"/>
+ <path d="M111 161 125 142 165 166 157 186 134 190 108 176Z" fill="url(#flat)"/>
+ <path d="M113 158 141 174 158 170M120 151 147 167M141 174 134 190"/>
+ <path d="M109 175V193L134 207 155 196V185L134 193Z" fill="#09337e"/>
+ <path d="M115 183V198L133 209 149 201V189M133 210V194"/>
+ <path d="M94 207 129 192 170 211 133 227Z" fill="url(#flat)"/>
+ <path d="M94 207V221L133 241 170 225V211L133 227Z" fill="url(#metal)"/>
+ <path d="M133 227V241M101 225V253L111 258 122 254V244L114 241V231ZM151 234V247L143 251V261L151 264 164 258V228Z" fill="#164991"/>
+ <path d="M101 226 109 230V249L121 254M151 234 159 231V255L145 261"/>
+</g>
+<g stroke="#85ddff" stroke-width="1.2" stroke-linejoin="round">
+ <path d="M119 268 132 275 148 268M132 275V307M105 263V279L132 293 164 278V267" stroke-dasharray="3 4"/>
+ <path d="M404 93 465 32H520M330 228 421 261H503M187 133 133 78H46" opacity=".76"/>
+ <use href="#dot" x="404" y="93"/><use href="#dot" x="330" y="228"/><use href="#dot" x="187" y="133"/>
+</g>
+<g fill="#98dfff" font-family="monospace" font-size="10" letter-spacing="1.5"><text x="492" y="25">J-02</text><text x="475" y="255">J-01</text><text x="47" y="70">J-03</text></g>
+</svg>
+      </div>
+      <div class="hero-text">
+        <div class="eyebrow"><span data-sk="Diagnostika HMI">HMI diagnostics</span></div>
+        <h1 id="MainText"><span data-sk="Hľadanie alarmu">Alarm lookup</span></h1>
+        <label id="SearchText" for="SearchInput"><span data-sk="Zadajte kód alarmu zobrazený na HMI stroja.">Enter the alarm code displayed on the machine HMI.</span></label>
+        <form id="lookup">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M7 8v8m3-8v8m4-8v8m3-8v8"/></svg>
+          <input id="SearchInput" placeholder="SA-M29000" autocomplete="off" spellcheck="false" maxlength="64" required pattern=".*\S.*">
+          <button id="SearchButton"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><span data-sk="Hľadať">Search</span></button>
+        </form>
+        <div class="example"><span data-sk="Vyskúšať príklad">Try an example</span> <button class="example-code" type="button">SA-M29000 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div>
+      </div>
+    </section>
+    <section class="panel result" aria-live="polite" hidden>
+      <h2 id="SearchResult"></h2>
+      <p><span data-sk="Záznamy alarmov zatiaľ nie sú pripojené. Hľadanie iba overí spojenie s API.">Alarm records are not connected yet. This search only tests the API connection.</span></p>
+      <strong id="Test"></strong>
+    </section>
+    <div class="columns">
+      <section class="panel">
+        <div class="panel-heading">
+          <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></svg><span data-sk="Posledné hľadania">Recent searches</span></h2>
+          <button class="plain" id="clear" hidden><span data-sk="Vymazať">Clear</span></button>
+        </div>
+        <div id="empty">
+          <div class="clock"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></svg></div>
+          <strong><span data-sk="Zatiaľ žiadne hľadania">No recent searches</span></strong>
+          <p><span data-sk="Tu sa zobrazia vyhľadané kódy.">Codes you search for will appear here.</span></p>
+        </div>
+        <div id="recent"></div>
+      </section>
+      <section class="panel guide">
+        <div class="panel-heading"><h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span data-sk="Stručný návod">Quick guide</span></h2></div>
+        <details><summary><span data-sk="Kde nájdem kód?">Where do I find the code?</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-sk="Otvorte zoznam alarmov na HMI stroja. Adresu nájdete vedľa textu alarmu.">Open the alarm list on the machine HMI. Look for the address next to the alarm text.</span></p></details>
+        <details><summary><span data-sk="Ako zadám kód?">How do I enter a code?</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-sk="Zadajte celú adresu vrátane písmen a pomlčiek, napríklad SA-M29000. Stlačte Enter alebo Hľadať.">Copy the complete address, including letters and hyphens. For example, SA-M29000. Press Enter or select Search.</span></p></details>
+        <details><summary><span data-sk="Môžu mať dve stanice rovnaký kód?">Can two stations use the same code?</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-sk="Áno. Na HMI vždy skontrolujte aj výrobnú linku a číslo stanice, aby ste rozlíšili stroje.">Yes. Always check the production line and station number on the HMI to identify the right machine.</span></p></details>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21V10l7-4v6l7-4v4l2-9h3l1 18ZM6 16v1m5-1v1m5-1v1"/></svg> CPP2 <i> / </i> <span data-sk="Diagnostika údržby">Maintenance diagnostics</span></footer>
+  <script type="module" src="js/app.js?v=blue1"></script>
 </body>
-
 </html>

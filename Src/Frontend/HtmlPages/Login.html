@@ -1,27 +1,36 @@
-<!DOCTYPE html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Add lines</title>
-    <link rel="stylesheet" href="../css/style.css?v=2">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin access · Diagnostic CPP2</title>
+  <link rel="stylesheet" href="../css/style.css?v=blue1">
 </head>
-
 <body>
-    <link rel="stylesheet" href="../css/style.css">
-    <div class="AdminLogin">
-        <form id="LoginSubmitForm">
-            <div class="MainBorder">
-            <button id="BackButton" type="button">Späť</button>
-            <h1>Admin Prihlásenie</h1>
-            </div>
-            <input id="UserID" type="text" placeholder="username"></input>
-            <br>
-            <input id="UserPasword" type="text" placeholder="pasword"></input>
-            <br>
-            <button id="LoginSubmitBtn" type="submit">Potvrď</button>
-        </form>
-    </div>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><span class="logo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></span>Diagnostic <b>CPP2</b></a>
+      <div class="actions">
+        <button id="language" type="button" class="plain" aria-label="English / Slovenčina"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg><span>EN</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
 
-    <script src="../js/nav.js"></script>
-    <script src="../js/login.js?v=2"></script>
+      </div>
+    </div>
+  </header>
+  <main class="wrap sub">
+    <a class="back" id="BackButton" href="../index.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-sk="Späť">Back</span></a>
+
+    <form class="panel stack narrow" id="LoginSubmitForm">
+      <div class="badge"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg></div>
+      <h1><span data-sk="Prihlásenie správcu">Admin sign-in</span></h1>
+      <label><span data-sk="Používateľské meno">Username</span><input id="UserID" autocomplete="username" required></label>
+      <label><span data-sk="Heslo">Password</span><input id="UserPasword" type="password" autocomplete="current-password" required></label>
+      <button id="LoginSubmitBtn"><span data-sk="Prihlásiť sa">Sign in</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <p id="login-error" role="alert" hidden><span data-sk="Skontrolujte meno a heslo.">Check your username and password.</span></p>
+    </form>
+  </main>
+  <footer class="wrap"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21V10l7-4v6l7-4v4l2-9h3l1 18ZM6 16v1m5-1v1m5-1v1"/></svg> CPP2 <i> / </i> <span data-sk="Diagnostika údržby">Maintenance diagnostics</span></footer>
+  <script type="module" src="../js/app.js?v=blue1"></script>
+  <script src="../js/nav.js?v=blue1"></script>
+  <script src="../js/login.js?v=blue1"></script>
 </body>
+</html>
