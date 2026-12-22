@@ -32,13 +32,13 @@ export async function Get(path) {
     const response = await fetch(API_URL + path);
 
     if (!response.ok) {
-        throw new Error("HTTP error: ${response.status}");
+        throw new Error(`HTTP error: ${response.status}`);
 
     }
 
     const result = await response.json();
 
-    return result.lines;
+    return result;
 }
 
 
