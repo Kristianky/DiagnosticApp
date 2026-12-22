@@ -6,4 +6,17 @@ class Lines(BaseModel):
 class Stations(BaseModel):
     line_id:str
     number:int
-    name:str    
+    name:str
+
+
+class GetStationsRequest(BaseModel):
+    line_code: str = Field(min_length=1, max_length=10, pattern=r"\S")
+
+
+class StationOption(BaseModel):
+    id: int
+    number: int
+
+
+class GetStationsResponse(BaseModel):
+    stations: list[StationOption]

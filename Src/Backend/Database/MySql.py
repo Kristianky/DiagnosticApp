@@ -95,6 +95,6 @@ class MySqlDatabase(DataBase):
         finally:
             if self.connection.open:
                 self.connection.close()
-        
 
-            
+    def GetStations(self, line_code: str):
+        pass

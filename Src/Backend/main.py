@@ -1,9 +1,9 @@
 import os
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from Src.Backend.Database.MySql import MySqlDatabase
-from Src.Backend.Schemas.shemas import Lines,Stations
+from Src.Backend.Schemas.shemas import Lines, Stations, GetStationsRequest, GetStationsResponse
  
 load_dotenv()
 
@@ -67,4 +67,14 @@ async def Add_Station(StationsIn:Stations):
         status_code= 422
         return {"message": f"{StationsIn.number} Už existuje."}
     return {"message": f"{StationsIn.number} Úspešne pridaná."}
-    
+
+
+@app.get("/GetStations", response_model=GetStationsResponse)
+def Get_Stations(request: GetStationsRequest = Query()):
+    stations = Data_Base.GetStations(request.line_code)
+
+    # Temporary until GetStations returns rows from MariaDB.
+    if stations is None:
+        stations = []
+
+    return {"stations": stations}
