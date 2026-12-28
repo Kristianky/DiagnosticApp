@@ -12,7 +12,6 @@ class MySqlDatabase(DataBase):
         self.DB_user = user
         self.DB_password = password
         self.DB_name = DBName
-        self.connection : pymysql.Connection | None = None
 
     def new_connection(self):
         return pymysql.connect(
@@ -23,10 +22,7 @@ class MySqlDatabase(DataBase):
             database=self.DB_name
         )
 
-    def connect(self):
-        self.connection = self.new_connection()
-
-    def AddLine(self,Data:str):
+    def AddLine(self,Data:str,connection):
         try:
             with self.connection.cursor() as cursor:
                 if(self.Is_Line_Exists(Data)):
@@ -37,9 +33,10 @@ class MySqlDatabase(DataBase):
                 return 1
         finally:
             if self.connection.open:
-                self.connection.close()
-    def Is_Line_Exists(self,Data):
-        with self.connection.cursor() as cursor:
+                self.connection.close() 
+    def Is_Line_Exists(self,connection,Data):
+        
+        with connection.cursor() as cursor:
             if type(Data) == str:
                 sql = "SELECT id FROM production_lines WHERE code = %s"
             elif type(Data) == int:
@@ -52,60 +49,47 @@ class MySqlDatabase(DataBase):
             if(not exists):
                 return False
             else:
-                return True
+                return True                
     
-    def Get_Lines_ID(self,name):
-        try:
-            with self.connection.cursor() as cursor:
-                sql = "SELECT id FROM production_lines WHERE code = %s"
-                cursor.execute(sql,name)
-                row = cursor.fetchone()
-                return row[0] if row else None
-        finally:
-            if self.connection.open:
-                self.connection.close()
+    def Get_Lines_ID(self,name,connection):
+        sql = "SELECT id FROM production_lines WHERE code = %s"
         
-    def GetLines(self):
-        try:
-            with self.connection.cursor() as cursor:
-                sql = "SELECT code FROM production_lines"
-                cursor.execute(sql)
-                rows = cursor.fetchall()
-                return [row[0] for row in rows]
-        finally:
-            if self.connection.open:
-                self.connection.close()
-    def Delete_Line(self, Data):
-        try:
-            with self.connection.cursor() as cursor:
-                cursor.execute(
-                    "DELETE FROM production_lines WHERE code = %s",
-                    (Data,),
-                    )
-                deleted = cursor.rowcount
-            self.connection.commit()
-            return 1 if deleted > 0 else -1
-        finally:
-            if self.connection.open:
-                self.connection.close()     
-    def Add_Postions(self,line_id,number,Name):
-        try:
-            with self.connection.cursor() as cursor:
-                sql = "SELECT id FROM stations WHERE line_id = %s AND number = %s"
-                cursor.execute(sql,(line_id,number))
-                row = cursor.fetchone()
-                exists = row is not None
-                if(exists):
-                    return -1
-                sql = "INSERT INTO stations (line_id,number,name) VALUES (%s,%s,%s)"
-                cursor.execute(sql,(line_id,number,Name))
-                self.connection.commit()
-                return 1
-        finally:
-            if self.connection.open:
-                self.connection.close()
+        with connection.cursor(pymysql.cursors.DictCursor) as cursor:
+            cursor.execute(sql, (name,))
+            row = cursor.fetchone()
+            return row["id"] if row else None
+        
+    def GetLines(self,connection):
+        with connection.cursor() as cursor:
+            sql = "SELECT code FROM production_lines"
+            cursor.execute(sql)
+            rows = cursor.fetchall()
+            return [row[0] for row in rows]
 
-    def GetStations(self, line_code: str):
+
+    def Delete_Line(self, connection,Data):
+        
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "DELETE FROM production_lines WHERE code = %s",
+                (Data,),
+                )
+            deleted = cursor.rowcount
+            return 1 if deleted > 0 else -1
+     
+    def Add_Postions(self,connection,line_id,number,Name):
+        
+        with connection.cursor() as cursor:
+            sql = "SELECT id FROM stations WHERE line_id = %s AND number = %s"
+            cursor.execute(sql,(line_id,number))
+            row = cursor.fetchone()
+            exists = row is not None
+            if(exists):
+               return -1
+            sql = "INSERT INTO stations (line_id,number,name) VALUES (%s,%s,%s)"
+            cursor.execute(sql,(line_id,number,Name))
+            return 1
+    def GetStations(self,connection, line_code: str):
         sql = """
             SELECT s.id, s.number
             FROM stations AS s
@@ -115,7 +99,6 @@ class MySqlDatabase(DataBase):
         """
 
         # This request owns its connection. DictCursor returns named fields.
-        with self.new_connection() as connection:
-            with connection.cursor(pymysql.cursors.DictCursor) as cursor:
-                cursor.execute(sql, (line_code,))
-                return cursor.fetchall()
+        with connection.cursor(pymysql.cursors.DictCursor) as cursor:
+            cursor.execute(sql, (line_code,))
+            return cursor.fetchall()
