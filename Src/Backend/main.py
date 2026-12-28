@@ -7,7 +7,7 @@ from Src.Backend.Schemas.shemas import Lines, Stations, GetStationsRequest, GetS
  
 load_dotenv()
 
-Data_Base = MySqlDatabase(
+data_base = MySqlDatabase(
     os.environ["DB_HOST"],
     int(os.environ["DB_PORT"]),
     os.environ["DB_USER"],
@@ -32,42 +32,47 @@ async def hello():
 async def add_item(Line_In:Lines):
     if not("-" in Line_In.code):
         raise HTTPException(status_code=422,detail="Zlý formát linky(Príklad: SAB-20)")
-    My_Sql_Connect = Data_Base.connect()
-    Return_Code = Data_Base.AddLine(Line_In.code)
-    if(Return_Code == -1):
-        raise HTTPException(status_code=409,detail=f"{Line_In.code} Už existuje.")
-    return {"message": f"{Line_In.code} Úspešne pridaná."}
+    with data_base.new_connection() as my_sql_connect:
+        return_code = data_base.AddLine(my_sql_connect,Line_In.code)
+        if(return_code == -1):
+            raise HTTPException(status_code=409,detail=f"{Line_In.code} Už existuje.")
+        my_sql_connect.commit()
+        return {"message": f"{Line_In.code} Úspešne pridaná."}
 
 @app.post("/DeleteLine",status_code=200)
 async def Delete_Item(Line_In:Lines):
-    My_Sql_Connect = Data_Base.connect()
-    Return_Code = Data_Base.Delete_Line(Line_In.code)
-    if(Return_Code == -1):
-        raise HTTPException(status_code=404,detail=f"{Line_In.code} Neexistuje.")
-    return{"message": f"{Line_In.code} Úspešne odstránená."}
+    with data_base.new_connection() as my_sql_connect:
+        return_code = data_base.Delete_Line(my_sql_connect,Line_In.code)
+        if(return_code == -1):
+            raise HTTPException(status_code=404,detail=f"{Line_In.code} Neexistuje.")
+        my_sql_connect.commit()
+        return{"message": f"{Line_In.code} Úspešne odstránená."}
 
 @app.get("/GetLines")
 async def Get_Lines():
-    My_Sql_Connect = Data_Base.connect()
-    Lines_List = Data_Base.GetLines()
-    return{"lines": Lines_List}    
+    with data_base.new_connection() as my_sql_connect:
+        line_list = data_base.GetLines()
+        my_sql_connect.commit()
+        return{"lines": line_list}    
 
 @app.post("/AddStation",status_code=201)
 async def Add_Station(StationsIn:Stations):
-    My_Sql_Connect = Data_Base.connect()
-    if not Data_Base.Is_Line_Exists(StationsIn.line_id):
-        raise HTTPException(status_code= 404,detail=f"{StationsIn.line_id} Linka neexistuje.")
+    with data_base.new_connection() as my_sql_connect:
+        if not data_base.Is_Line_Exists(StationsIn.line_id):
+            raise HTTPException(status_code= 404,detail=f"{StationsIn.line_id} Linka neexistuje.")
     
-    Line_ID = int(Data_Base.Get_Lines_ID(StationsIn.line_id))
-    Data_Base.connect()
-    Return_Code = Data_Base.Add_Postions(Line_ID,StationsIn.number,StationsIn.name)
-    if(Return_Code == -1):
-        raise HTTPException(status_code=409,detail= f"{StationsIn.number} Už existuje.")
-    return {"message" : f"{StationsIn.number} Úspešne pridaná."}
+        Line_ID = int(data_base.Get_Lines_ID(StationsIn.line_id))
+        data_base.connect()
+        Return_Code = data_base.Add_Postions(Line_ID,StationsIn.number,StationsIn.name)
+        if(Return_Code == -1):
+            raise HTTPException(status_code=409,detail= f"{StationsIn.number} Už existuje.")
+        my_sql_connect.commit()
+        return {"message" : f"{StationsIn.number} Úspešne pridaná."}
 
 
 @app.get("/GetStations", response_model=GetStationsResponse)
 def Get_Stations(request: GetStationsRequest = Query()):
-    stations = Data_Base.GetStations(request.line_code)
-
-    return {"stations": stations}
+    with data_base.new_connection() as my_sql_connect:
+        stations = data_base.GetStations(request.line_code)
+        my_sql_connect.commit()
+        return {"stations": stations}

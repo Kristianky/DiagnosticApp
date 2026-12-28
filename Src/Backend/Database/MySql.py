@@ -22,18 +22,15 @@ class MySqlDatabase(DataBase):
             database=self.DB_name
         )
 
-    def AddLine(self,Data:str,connection):
-        try:
-            with self.connection.cursor() as cursor:
-                if(self.Is_Line_Exists(Data)):
-                    return -1
-                sql = "INSERT INTO production_lines (code) VALUES (%s)"
-                cursor.execute(sql,(Data))
-                self.connection.commit()
-                return 1
-        finally:
-            if self.connection.open:
-                self.connection.close() 
+    def AddLine(self,connection,Data:str):
+    
+        with connection.cursor() as cursor:
+            if(self.Is_Line_Exists(Data)):
+                return -1
+            sql = "INSERT INTO production_lines (code) VALUES (%s)"
+            cursor.execute(sql,(Data))    
+            return 1
+                 
     def Is_Line_Exists(self,connection,Data):
         
         with connection.cursor() as cursor:
