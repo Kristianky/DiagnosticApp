@@ -35,22 +35,22 @@ async def add_item(Line_In:Lines):
     My_Sql_Connect = Data_Base.connect()
     Return_Code = Data_Base.AddLine(Line_In.code)
     if(Return_Code == -1):
-        raise HTTPException(status_code=422,detail=f"{Line_In.code} Už existuje.")
-    raise HTTPException(status_code= 200,detail= f"{Line_In.code} Úspešne pridaná.")
+        raise HTTPException(status_code=409,detail=f"{Line_In.code} Už existuje.")
+    return {"message": f"{Line_In.code} Úspešne pridaná."}
 
-@app.post("/DeleteLine",status_code=201)
+@app.post("/DeleteLine",status_code=200)
 async def Delete_Item(Line_In:Lines):
     My_Sql_Connect = Data_Base.connect()
     Return_Code = Data_Base.Delete_Line(Line_In.code)
     if(Return_Code == -1):
         raise HTTPException(status_code=404,detail=f"{Line_In.code} Neexistuje.")
-    raise HTTPException(status_code=201,detail=f"{Line_In.code} Úspešne odstránená.")
+    return{"message": f"{Line_In.code} Úspešne odstránená."}
 
 @app.get("/GetLines")
 async def Get_Lines():
     My_Sql_Connect = Data_Base.connect()
     Lines_List = Data_Base.GetLines()
-    raise HTTPException(status_code=200,detail={"lines" : Lines_List})    
+    return{"lines": Lines_List}    
 
 @app.post("/AddStation",status_code=201)
 async def Add_Station(StationsIn:Stations):
@@ -62,12 +62,12 @@ async def Add_Station(StationsIn:Stations):
     Data_Base.connect()
     Return_Code = Data_Base.Add_Postions(Line_ID,StationsIn.number,StationsIn.name)
     if(Return_Code == -1):
-        raise HTTPException(status_code=422,detail= f"{StationsIn.number} Už existuje.")
-    raise HTTPException(status_code=201,detail=f"{StationsIn.number} Úspešne pridaná.")
+        raise HTTPException(status_code=409,detail= f"{StationsIn.number} Už existuje.")
+    return {"message" : f"{StationsIn.number} Úspešne pridaná."}
 
 
 @app.get("/GetStations", response_model=GetStationsResponse)
 def Get_Stations(request: GetStationsRequest = Query()):
     stations = Data_Base.GetStations(request.line_code)
 
-    raise HTTPException(status_code= 200,detail={"stations": stations})
+    return {"stations": stations}
