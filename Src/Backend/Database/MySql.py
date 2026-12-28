@@ -25,7 +25,7 @@ class MySqlDatabase(DataBase):
     def AddLine(self,connection,Data:str):
     
         with connection.cursor() as cursor:
-            if(self.Is_Line_Exists(Data)):
+            if(self.Is_Line_Exists(connection,Data)):
                 return -1
             sql = "INSERT INTO production_lines (code) VALUES (%s)"
             cursor.execute(sql,(Data))    
@@ -48,7 +48,7 @@ class MySqlDatabase(DataBase):
             else:
                 return True                
     
-    def Get_Lines_ID(self,name,connection):
+    def Get_Lines_ID(self,connection,name):
         sql = "SELECT id FROM production_lines WHERE code = %s"
         
         with connection.cursor(pymysql.cursors.DictCursor) as cursor:
