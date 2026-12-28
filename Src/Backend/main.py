@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Query, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from Src.Backend.Database.MySql import MySqlDatabase
 from Src.Backend.Schemas.shemas import Lines, Stations, GetStationsRequest, GetStationsResponse
@@ -31,7 +31,8 @@ async def hello():
 @app.post("/AddLine",status_code=201)
 async def add_item(Line_In:Lines):
     if not("-" in Line_In.code):
-        return{"message": "Zlý formát liny(Príklad: SAB-20)"}
+        # return{"message": "Zlý formát linky(Príklad: SAB-20)"}
+        raise HTTPException(status_code=422,detail="Zlý formát linky(Príklad: SAB-20)")
     My_Sql_Connect = Data_Base.connect()
     Return_Code = Data_Base.AddLine(Line_In.code)
     if(Return_Code == -1):
