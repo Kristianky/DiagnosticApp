@@ -106,7 +106,7 @@ class MySqlDatabase(DataBase):
             sql = "SELECT id FROM stations WHERE line_id = %s AND number = %s"
             cursor.execute(sql,(line_id,number))
             row = cursor.fetchone()
-            exists = row is not None
+            exists = row is None
             if(exists):
                return -1
             station_id = row["id"]
@@ -115,5 +115,5 @@ class MySqlDatabase(DataBase):
             SET name = %s
             WHERE id = %s
             """
-            cursor.execute(sql,(line_name,station_id))
+            cursor.execute(sql,(line_name,number))
             return 1
