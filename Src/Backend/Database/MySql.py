@@ -101,11 +101,6 @@ class MySqlDatabase(DataBase):
             return cursor.fetchall()
         
     def ChangeStationName(self,connection,line_id,number,line_name):
-        sql = """
-            UPDATE stations 
-            SET name = %s
-            WHERE id = %s
-        """
 
         with connection.cursor() as cursor:
             sql = "SELECT id FROM stations WHERE line_id = %s AND number = %s"
@@ -119,5 +114,5 @@ class MySqlDatabase(DataBase):
             SET name = %s
             WHERE id = %s
             """
-            cursor.execute(sql,(line_name,line_id))
+            cursor.execute(sql,(line_name,row[0]))
             return 1

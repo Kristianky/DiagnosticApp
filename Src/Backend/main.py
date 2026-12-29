@@ -83,7 +83,7 @@ async def Change_Station_Name(stations_in:Stations):
             line_id = data_base.Get_Lines_ID(my_sql_connect,stations_in.line_id)
             if line_id is None:
                 raise HTTPException(status_code= 404,detail=f"{stations_in.line_id} Linka neexistuje.")
-            return_code = data_base.ChangeStationName   (my_sql_connect,line_id,stations_in.number,stations_in.name)
+            return_code = data_base.ChangeStationName(my_sql_connect,line_id,stations_in.number,stations_in.name)
             if(return_code == -1):
                 raise HTTPException(status_code=409,detail= f"{stations_in.number} Už existuje.")
             my_sql_connect.commit()
