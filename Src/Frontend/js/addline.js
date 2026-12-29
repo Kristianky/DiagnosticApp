@@ -94,7 +94,7 @@ async function Get_Stations_For_Selector() {
         for (const station of result.stations) {
             const option = document.createElement("option");
             option.value = station.id;
-            option.textContent = station.number;
+            option.textContent = `${station.number} - ${station.name}` ;
             Station_Selector.appendChild(option);
         }
 
