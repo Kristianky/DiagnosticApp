@@ -103,13 +103,12 @@ class MySqlDatabase(DataBase):
     def ChangeStationName(self,connection,line_id,number,line_name):
 
         with connection.cursor(pymysql.cursors.DictCursor) as cursor:
-            sql = "SELECT id FROM stations WHERE line_id = %s AND number = %s"
-            cursor.execute(sql,(line_id,number))
-            row = cursor.fetchone()
-            exists = row is None
-            if(exists):
-               return -1
-            station_id = row["id"]
+            # sql = "SELECT id FROM stations WHERE line_id = %s AND number = %s"
+            # cursor.execute(sql,(line_id,number))
+            # row = cursor.fetchone()
+            # exists = row is None
+            # if(exists):
+            #    return -1
             sql = """
             UPDATE stations 
             SET name = %s
