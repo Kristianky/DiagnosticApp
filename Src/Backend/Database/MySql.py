@@ -99,3 +99,25 @@ class MySqlDatabase(DataBase):
         with connection.cursor(pymysql.cursors.DictCursor) as cursor:
             cursor.execute(sql, (line_code,))
             return cursor.fetchall()
+        
+    def ChangeStationName(self,connection,line_id,number,line_name):
+        sql = """
+            UPDATE stations 
+            SET name = %s
+            WHERE id = %s
+        """
+
+        with connection.cursor() as cursor:
+            sql = "SELECT id FROM stations WHERE line_id = %s AND number = %s"
+            cursor.execute(sql,(line_id,number))
+            row = cursor.fetchone()
+            exists = row is not None
+            if(exists):
+               return -1
+            sql = """
+            UPDATE stations 
+            SET name = %s
+            WHERE id = %s
+            """
+            cursor.execute(sql,(line_name,line_id))
+            return 1
