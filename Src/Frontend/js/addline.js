@@ -133,7 +133,7 @@ async function Change_Station_Names () {
         name: Add_Station_Name_Input.value
     };
     try{
-        const response = await Post_Data("/ChangeName",{ line_id: Data.line_id,
+        const response = await Post_Data("/ChangeStationName",{ line_id: Data.line_id,
                                                        number: Data.number,
                                                        name: Data.name});
         Add_Station_Result.textContent = response;
