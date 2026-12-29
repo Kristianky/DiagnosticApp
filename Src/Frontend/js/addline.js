@@ -12,6 +12,7 @@ const Add_Staton_Button = document.getElementById("Add_Station_Button");
 const Add_Station_Input = document.getElementById("StationAddInput");
 const Add_Station_Name_Input = document.getElementById("Station_Name_Input");
 const Add_Station_Result = document.getElementById("Result_Station_Adding");
+const Change_Station_Name_Btn = document.getElementById("Change_Station_Button");
 
 async function Add_Line() {
     try {
@@ -125,8 +126,27 @@ async function Add_Station() {
     }
 }
 
+async function Change_Station_Names () {
+    const Data = {
+        line_id: Line_Selector.value,
+        number: Number(Station_Selector.value),
+        name: Add_Station_Name_Input.value
+    };
+    try{
+        const response = await Post_Data("/ChangeName",{ line_id: Data.line_id,
+                                                       number: Data.number,
+                                                       name: Data.name});
+        Add_Station_Result.textContent = response;
+        await Get_Stations_For_Selector();
+    }    
+    catch(error){
+        Add_Station_Result.textContent = "Cannot reach the server.";
+    }
+}
+
 Line_Selector.addEventListener("change", Get_Stations_For_Selector);
 Delete_Btn.addEventListener("click", Delete_Line);
 Add_Button.addEventListener("click", Add_Line);
 Add_Staton_Button.addEventListener("click", Add_Station);
+Change_Station_Name_Btn.addEventListener("click",Change_Station_Names())
 Get_Lines_For_Selector();
