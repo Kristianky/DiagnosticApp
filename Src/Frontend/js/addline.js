@@ -148,5 +148,5 @@ Line_Selector.addEventListener("change", Get_Stations_For_Selector);
 Delete_Btn.addEventListener("click", Delete_Line);
 Add_Button.addEventListener("click", Add_Line);
 Add_Staton_Button.addEventListener("click", Add_Station);
-Change_Station_Name_Btn.addEventListener("click",Change_Station_Names())
+Change_Station_Name_Btn.addEventListener("click",Change_Station_Names)
 Get_Lines_For_Selector();
