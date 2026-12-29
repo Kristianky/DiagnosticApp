@@ -114,5 +114,5 @@ class MySqlDatabase(DataBase):
             SET name = %s
             WHERE id = %s
             """
-            cursor.execute(sql,(line_name,row[0]))
+            cursor.execute(sql,(line_name,row))
             return 1
